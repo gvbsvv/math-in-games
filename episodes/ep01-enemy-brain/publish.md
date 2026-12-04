@@ -1,6 +1,6 @@
 # Episode 1: publishing kit
 
-Status: title and thumbnail approved 2026-12-04. Demo hosted. Still TODO: code link, chapters.
+Status: title and thumbnail approved 2026-12-04. Demo and code on GitHub. Still TODO: chapters (after recording).
 
 ## Title
 | Title | Chars | Lint | Note |
@@ -21,8 +21,8 @@ The research suggested "How does a game enemy decide what to do?" (score 94). It
 ```
 How does enemy AI in games decide to patrol, chase or give up? It's a state machine: 4 states and a few rules. We build a guard in Python, break it on purpose, and prove it works with tests.
 
-▶ Play against the guard in your browser: https://claude.ai/artifact/WMXyXDC3MwHKhyZ8LdLA4z
-💻 Code (Python + tests, free, no API key): TODO-CODE-LINK
+▶ Play against the guard in your browser: https://gvbsvv.github.io/math-in-games/episodes/ep01-enemy-brain/demo/
+💻 Code (Python + tests, free, no API key): https://github.com/gvbsvv/math-in-games
 
 Chapters
 TODO: write these from the final edit's transcript (/yt-chapters). Times aren't known until it's recorded.
@@ -52,7 +52,7 @@ enemy ai, game ai, state machine, finite state machine, fsm, game dev, python ga
 
 ## Before you upload
 - [ ] Run `npm run test`: 8 passed, both parity lines ok (last checked 2026-12-04)
-- [x] Demo hosted: https://claude.ai/artifact/WMXyXDC3MwHKhyZ8LdLA4z (private until you share it from its page on claude.ai, then set sharing to public)
-- [ ] TODO-CODE-LINK: push the repo somewhere public, or drop the line
+- [x] Demo hosted on GitHub Pages: https://gvbsvv.github.io/math-in-games/episodes/ep01-enemy-brain/demo/
+- [x] Code on GitHub: https://github.com/gvbsvv/math-in-games
 - [ ] Chapters from the final transcript
 - [ ] Pinned comment, e.g. "What's the dumbest thing you've seen a game enemy do? 👇" (this sets up the "staring at a wall" line in Scene 7)
