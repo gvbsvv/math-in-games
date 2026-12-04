@@ -1,0 +1,27 @@
+....FF..                                                                 [100%]
+================================== FAILURES ===================================
+____________________ test_gives_up_and_goes_back_to_patrol ____________________
+
+    def test_gives_up_and_goes_back_to_patrol():
+        state, _ = enemy.run([(3, 1)] + [(9, 6)] * 10)
+>       assert state == "patrol"
+E       AssertionError: assert 'search' == 'patrol'
+E         
+E         - patrol
+E         + search
+
+episodes\ep01-enemy-brain\tests\test_enemy.py:37: AssertionError
+_________________________ test_demo_story_ends_caught _________________________
+
+    def test_demo_story_ends_caught():
+        state, g = enemy.run(enemy.DEMO_PATH)
+        assert state == "caught"
+>       assert len(g["log"]) == 29
+E       AssertionError: assert 26 == 29
+E        +  where 26 = len(['tick  1: patrol guard (2, 1)  player (9, 4)', 'tick  2: patrol guard (3, 1)  player (9, 4)', 'tick  3: patrol guard ... 1)  player (8, 3)', 'tick  5: patrol guard (6, 1)  player (7, 3)', 'tick  6: chase  guard (6, 1)  player (6, 3)', ...])
+
+episodes\ep01-enemy-brain\tests\test_enemy.py:43: AssertionError
+=========================== short test summary info ===========================
+FAILED episodes/ep01-enemy-brain/tests/test_enemy.py::test_gives_up_and_goes_back_to_patrol
+FAILED episodes/ep01-enemy-brain/tests/test_enemy.py::test_demo_story_ends_caught
+2 failed, 6 passed in 0.08s

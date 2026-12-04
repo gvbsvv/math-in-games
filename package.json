@@ -1,0 +1,7 @@
+{
+  "name": "math-in-games",
+  "private": true,
+  "scripts": {
+    "test": "python -m pytest -q && node episodes/ep01-enemy-brain/demo/check_parity.js"
+  }
+}
