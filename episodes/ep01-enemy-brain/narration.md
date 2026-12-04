@@ -16,7 +16,7 @@ This guard is on patrol. Watch what happens when I sneak up. It spots me. I run,
 ---
 
 ## Scene 2: Series intro (about 15 s)
-**Screen:** title card "The Math Inside Your Games", then the upcoming topics appearing one by one (enemies, pathfinding, loot drops, ranked matchmaking, jumps). Plain text on the demo's colours, no game footage or logos.
+**Screen:** `series/title-card.html` (plays by itself after 1.5 s, about 15 s long; press Space to replay). Shows the series name, then the four topics named in the narration, then "Build it → Break it → Test it", then "Episode 1: Enemy brain". Uses the demo's colours, with no game footage or logos.
 *(Author: this intro is only for Episode 1. In later episodes, swap it for one line: "This is The Math Inside Your Games, episode N.")*
 
 Welcome to The Math Inside Your Games. Each episode takes one thing you already know from playing, like enemies, loot drops, ranked matchmaking or jumps, and shows the math hiding inside. We build it in real code, break it on purpose, then prove it works. Episode one: the enemy brain.

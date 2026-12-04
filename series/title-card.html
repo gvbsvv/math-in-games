@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Math Inside Your Games</title>
+<style>
+  /* Series title card. Same colours as the Episode 1 demo. Plays by itself about 1.5 s after loading.
+     Press Space or click to replay. Timings follow the Scene 2 narration (about 15 s). */
+  :root {
+    --bg: #0d1117; --panel: #161b22; --line: #30363d; --text: #e6edf3; --muted: #8b949e;
+    --patrol: #3fb950; --chase: #f85149; --search: #d29922; --caught: #a371f7; --player: #58a6ff;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--text); overflow: hidden; cursor: default;
+         font: 20px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+         display: grid; place-items: center; }
+  .wrap { width: min(1100px, 92vw); text-align: center; }
+  h1 { margin: 0; font-size: clamp(40px, 7vw, 84px); font-weight: 800; line-height: 1.05; }
+  h1 span { color: var(--player); }
+  .topics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 48px 0 0; }
+  .topic { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px 12px;
+           border-top: 6px solid var(--c); }
+  .topic b { display: block; font-size: clamp(20px, 2.4vw, 30px); }
+  .topic small { display: block; color: var(--muted); font-size: clamp(15px, 1.6vw, 20px); margin-top: 6px; }
+  .steps { display: flex; justify-content: center; gap: 28px; margin-top: 40px;
+           font-size: clamp(22px, 2.8vw, 34px); font-weight: 700; }
+  .steps .arrow { color: var(--muted); font-weight: 400; }
+  .ep { margin-top: 40px; font-size: clamp(26px, 3.4vw, 44px); font-weight: 800; }
+  .ep span { color: var(--chase); }
+  .hide { opacity: 0; transform: translateY(14px); }
+  .show { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s ease; }
+  @media (prefers-reduced-motion: reduce) { .show { transition: none; } }
+  @media (max-width: 700px) { .topics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 class="hide" data-at="0">The Math Inside<br><span>Your Games</span></h1>
+  <div class="topics">
+    <div class="topic hide" data-at="3.0" style="--c: var(--chase)"><b>Enemies</b><small>state machines</small></div>
+    <div class="topic hide" data-at="4.0" style="--c: var(--search)"><b>Loot drops</b><small>probability</small></div>
+    <div class="topic hide" data-at="5.0" style="--c: var(--caught)"><b>Ranked matchmaking</b><small>Elo ratings</small></div>
+    <div class="topic hide" data-at="6.0" style="--c: var(--patrol)"><b>Jumps</b><small>gravity and parabolas</small></div>
+  </div>
+  <div class="steps">
+    <span class="hide" data-at="9.0">Build it</span><span class="arrow hide" data-at="9.0">→</span>
+    <span class="hide" data-at="10.2">Break it</span><span class="arrow hide" data-at="10.2">→</span>
+    <span class="hide" data-at="11.4">Test it</span>
+  </div>
+  <div class="ep hide" data-at="13.0">Episode 1: <span>Enemy brain</span></div>
+</div>
+<script>
+{
+  const items = [...document.querySelectorAll("[data-at]")];
+  let timers = [];
+  function play() {
+    timers.forEach(clearTimeout); timers = [];
+    items.forEach(el => { el.classList.remove("show"); el.classList.add("hide"); });
+    for (const el of items) {
+      timers.push(setTimeout(() => { el.classList.remove("hide"); el.classList.add("show"); },
+                             1500 + Number(el.dataset.at) * 1000));
+    }
+  }
+  document.addEventListener("keydown", e => { if (e.code === "Space") { e.preventDefault(); play(); } });
+  document.addEventListener("click", play);
+  play();
+}
+</script>
+</body>
+</html>
